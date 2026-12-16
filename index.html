@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KensoCare — El gemelo digital de tu propiedad | Modelo 3D gratis en 48 h</title>
+  <meta name="description" content="Graba 2 minutos con tu móvil y recibe gratis en 48 h el gemelo digital 3D vivo de tu vivienda, con etiquetas de estado y barra de salud. Acceso anticipado en España.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1F303E">
+  <link rel="canonical" href="https://kensocare.es/">
+
+  <!-- Open Graph / Compartir en WhatsApp, LinkedIn y redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="KensoCare">
+  <meta property="og:title" content="KensoCare — Graba 2 minutos. Conoce tu casa para siempre.">
+  <meta property="og:description" content="Envía un vídeo de 2 minutos de tu casa y recibe tu modelo 3D gratis en 48 h. Reto: 1 millón de casas digitalizadas.">
+  <meta property="og:url" content="https://kensocare.es/">
+  <meta property="og:image" content="https://kensocare.es/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KensoCare: Graba 2 minutos. Conoce tu casa para siempre.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kensocare">
+  <meta name="twitter:title" content="KensoCare — El gemelo digital de tu propiedad">
+  <meta name="twitter:description" content="Envía un vídeo de 2 minutos de tu casa y recibe tu modelo 3D gratis en 48 h.">
+  <meta name="twitter:image" content="https://kensocare.es/og-image.png">
+  <meta name="twitter:image:alt" content="KensoCare: Graba 2 minutos. Conoce tu casa para siempre.">
+
+  <!-- Favicon SVG embebido (cero dependencias externas rotas) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F303E'/%3E%3Cpath d='M32 12L50 22.5V43.5L32 54L14 43.5V22.5L32 12Z' fill='none' stroke='%23F4F3EF' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M32 12V33M32 33L50 22.5M32 33L14 22.5M32 33V54' stroke='%233B7A8C' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='33' r='4' fill='%23F4F3EF'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter e IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       TOKENS DE MARCA KENSOCARE
+       ========================================================================== */
+    :root {
+      /* Paleta oficial */
+      --kc-acero-pizarra: #1F303E;
+      --kc-azul-plano: #3B7A8C;
+      --kc-hormigon-visto: #8E979C;
+      --kc-luz-manana: #F4F3EF;
+      --kc-grafito-tecnico: #161B1F;
+      --kc-ambar-accion: #D97736;
+
+      /* Variantes funcionales derivadas de la paleta */
+      --kc-ambar-hover: #E8894A; /* hover más claro: mantiene contraste AA con texto Grafito */
+      --kc-ambar-soft: rgba(217, 119, 54, 0.14);
+      --kc-acero-profundo: #17242F;
+      --kc-azul-soft: rgba(59, 122, 140, 0.12);
+      --kc-superficie-blanca: #FFFFFF;
+      --kc-texto-secundario: #4B565E;
+      --kc-borde-suave: rgba(142, 151, 156, 0.34);
+      --kc-borde-fuerte: rgba(142, 151, 156, 0.58);
+      --kc-hormigon-claro: #A9B2B7; /* Hormigón aclarado solo para texto sobre fondos oscuros (AA) */
+
+      /* Tipografías */
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Espaciado, radios y sombras */
+      --container-max: 1200px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 18px 42px -16px rgba(22, 27, 31, 0.10), 0 2px 6px rgba(22, 27, 31, 0.04);
+      --shadow-dark: 0 24px 54px -18px rgba(15, 23, 30, 0.42);
+      --header-h: 72px;
+    }
+
+    /* ==========================================================================
+       RESET Y BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--kc-luz-manana);
+      color: var(--kc-grafito-tecnico);
+      line-height: 1.55;
+      font-size: 1rem;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--kc-grafito-tecnico);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--kc-azul-plano);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       BOTONES (Ámbar Acción #D97736 reservado para CTAs y etiquetas de alerta)
+       ========================================================================== */
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background-color: var(--kc-ambar-accion);
+      color: var(--kc-grafito-tecnico);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      padding: 0.9rem 1.45rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      box-shadow: 0 8px 20px -6px rgba(217, 119, 54, 0.42);
+      text-align: center;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--kc-ambar-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(217, 119, 54, 0.52);
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+    }
+
+    .btn-cta:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: transparent;
+      color: var(--kc-acero-pizarra);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--kc-acero-pizarra);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--kc-acero-pizarra);
+      color: var(--kc-luz-manana);
+    }
+
+    /* ==========================================================================
+       1. HEADER LIMPIO
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background-color: rgba(244, 243, 239, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--kc-borde-suave);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.62rem;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.28rem;
+      letter-spacing: -0.03em;
+      color: var(--kc-acero-pizarra);
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-care {
+      color: var(--kc-azul-plano);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--kc-grafito-tecnico);
+      transition: color 0.16s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--kc-azul-plano);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .header-cta {
+      padding: 0.62rem 1rem;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--kc-borde-suave);
+      background: var(--kc-superficie-blanca);
+      color: var(--kc-acero-pizarra);
+      cursor: pointer;
+    }
+
+    .nav-mobile {
+      display: none;
+      background-color: var(--kc-luz-manana);
+      border-bottom: 1px solid var(--kc-borde-suave);
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .nav-mobile.is-open {
+      display: block;
+    }
+
+    .nav-mobile-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-mobile-list a {
+      display: block;
+      padding: 0.75rem 0.5rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--kc-grafito-tecnico);
+      border-bottom: 1px solid rgba(142, 151, 156, 0.18);
+    }
+
+    .nav-mobile-list li:last-child a {
+      border-bottom: none;
+    }
+
+    @media (min-width: 860px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+      .nav-mobile {
+        display: none !important;
+      }
+      .header-cta {
+        padding: 0.68rem 1.2rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ==========================================================================
+       2. HERO (ABOVE THE FOLD)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: 2rem 0 3.75rem;
+      background-image:
+        linear-gradient(to right, rgba(142, 151, 156, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(142, 151, 156, 0.10) 1px, transparent 1px);
+      background-size: 44px 44px;
+      border-bottom: 1px solid var(--kc-borde-suave);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--kc-acero-pizarra);
+      background-color: var(--kc-superficie-blanca);
+      border: 1px solid var(--kc-borde-fuerte);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--kc-azul-plano);
+      box-shadow: 0 0 0 3px rgba(59, 122, 140, 0.22);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      font-weight: 800;
+      color: var(--kc-grafito-tecnico);
+      margin-bottom: 0.85rem;
+      max-width: 16ch;
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--kc-texto-secundario);
+      margin-bottom: 1.35rem;
+      max-width: 54ch;
+    }
+
+    .hero-subtitle strong {
+      color: var(--kc-grafito-tecnico);
+      font-weight: 600;
+    }
+
+    /* Tarjeta de formulario (lista de espera) */
+    .waitlist-card {
+      background-color: var(--kc-superficie-blanca);
+      border: 1px solid var(--kc-borde-fuerte);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .waitlist-card.is-highlighted {
+      border-color: var(--kc-azul-plano);
+      box-shadow: 0 0 0 4px rgba(59, 122, 140, 0.18), var(--shadow-card);
+    }
+
+    .form-context-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background-color: var(--kc-azul-soft);
+      color: var(--kc-acero-pizarra);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.9rem;
+      border: 1px solid rgba(59, 122, 140, 0.3);
+    }
+
+    .form-context-banner.is-visible {
+      display: flex;
+    }
+
+    .waitlist-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 540px) {
+      .form-row-2col {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--kc-acero-pizarra);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 0.85rem;
+      font-size: 1rem; /* >=16px evita zoom automático en iOS Safari */
+      color: var(--kc-grafito-tecnico);
+      background-color: var(--kc-luz-manana);
+      border: 1px solid var(--kc-borde-fuerte);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--kc-hormigon-visto);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      background-color: var(--kc-superficie-blanca);
+      border-color: var(--kc-azul-plano);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 122, 140, 0.16);
+    }
+
+    .field-input[aria-invalid="true"],
+    .field-select[aria-invalid="true"] {
+      border-color: var(--kc-ambar-accion);
+      background-color: rgba(217, 119, 54, 0.04);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.78rem;
+      color: #B54710;
+      font-weight: 500;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-top: 0.15rem;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      accent-color: var(--kc-acero-pizarra);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      font-size: 0.8rem;
+      color: var(--kc-texto-secundario);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .checkbox-label button.inline-modal-trigger {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--kc-azul-plano);
+      text-decoration: underline;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      min-height: 50px;
+      font-size: 1.02rem;
+      margin-top: 0.15rem;
+    }
+
+    .form-microcopy {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--kc-texto-secundario);
+      text-align: center;
+      padding-top: 0.15rem;
+    }
+
+    .honeypot-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Estado de confirmación del formulario */
+    .form-success {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 0.4rem 0.2rem;
+    }
+
+    .form-success.is-visible {
+      display: flex;
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--kc-acero-pizarra);
+      background-color: var(--kc-azul-soft);
+      border: 1px solid rgba(59, 122, 140, 0.35);
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .form-success h3 {
+      font-size: 1.28rem;
+      color: var(--kc-grafito-tecnico);
+    }
+
+    .form-success p {
+      font-size: 0.93rem;
+      color: var(--kc-texto-secundario);
+    }
+
+    .success-summary {
+      background-color: var(--kc-luz-manana);
+      border: 1px solid var(--kc-borde-suave);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--kc-acero-pizarra);
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .btn-reset-link {
+      background: none;
+      border: none;
+      color: var(--kc-texto-secundario);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0.35rem 0.2rem;
+    }
+
+    /* ==========================================================================
+       ACTIVO VISUAL INTERACTIVO DEL HERO (VÍDEO 02:00 <-> GEMELO 3D VIVO)
+       ========================================================================== */
+    .twin-showcase {
+      background-color: var(--kc-acero-pizarra);
+      color: var(--kc-luz-manana);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(142, 151, 156, 0.35);
+      box-shadow: var(--shadow-dark);
+      overflow: hidden;
+      --reveal-3d: 100%;
+    }
+
+    .showcase-topbar {
+      padding: 0.85rem 0.95rem;
+      background-color: var(--kc-acero-profundo);
+      border-bottom: 1px solid rgba(142, 151, 156, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .showcase-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background-color: rgba(244, 243, 239, 0.06);
+      padding: 0.28rem;
+      border-radius: 10px;
+    }
+
+    .showcase-tab {
+      border: none;
+      background: transparent;
+      color: rgba(244, 243, 239, 0.72);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.58rem 0.5rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .showcase-tab:hover {
+      color: #FFFFFF;
+    }
+
+    .showcase-tab[aria-selected="true"] {
+      background-color: var(--kc-azul-plano);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Barra de métricas del Gemelo Digital (Superficie + Barra de salud) */
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 0.68rem 1rem;
+      background-color: rgba(22, 27, 31, 0.45);
+      border-bottom: 1px solid rgba(142, 151, 156, 0.2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .telemetry-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .telemetry-label {
+      color: var(--kc-hormigon-visto);
+    }
+
+    .telemetry-value {
+      color: var(--kc-luz-manana);
+      font-weight: 600;
+    }
+
+    .health-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .health-bar-track {
+      width: 78px;
+      height: 8px;
+      background-color: rgba(142, 151, 156, 0.24);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .health-bar-fill {
+      width: 84%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--kc-azul-plano), #5EB1C7);
+      border-radius: 999px;
+    }
+
+    /* Escenario interactivo con superposición antes/después */
+    .stage-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      min-height: 300px;
+      background-color: #16222C;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    @media (max-width: 480px) {
+      .stage-viewport {
+        aspect-ratio: 4 / 3.4;
+        min-height: 315px;
+      }
+    }
+
+    .stage-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stage-layer svg.scene-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Capa 1: Vídeo con móvil (debajo) */
+    .layer-video {
+      background: radial-gradient(circle at 50% 35%, #273A4A 0%, #16222C 85%);
+    }
+
+    .video-hud-top {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      pointer-events: none;
+    }
+
+    .rec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: rgba(22, 27, 31, 0.78);
+      color: var(--kc-luz-manana);
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(142, 151, 156, 0.35);
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--kc-azul-plano);
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    .video-hud-bottom {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .video-caption-pill {
+      background-color: rgba(22, 27, 31, 0.84);
+      border: 1px solid rgba(142, 151, 156, 0.35);
+      color: var(--kc-luz-manana);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Capa 2: Gemelo Digital 3D Vivo (encima, recortada por --reveal-3d) */
+    .layer-3d {
+      background-color: #182733;
+      background-image:
+        linear-gradient(to right, rgba(59, 122, 140, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 122, 140, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+      clip-path: inset(0 calc(100% - var(--reveal-3d)) 0 0);
+      transition: clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .twin-showcase.is-scrubbing .layer-3d {
+      transition: none;
+    }
+
+    /* Línea divisoria cuando el deslizador está en posición intermedia */
+    .split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--reveal-3d);
+      width: 2px;
+      background-color: var(--kc-luz-manana);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 6;
+    }
+
+    .twin-showcase.is-scrubbing .split-divider {
+      transition: opacity 0.15s ease;
+    }
+
+    .split-divider.is-visible {
+      opacity: 1;
+    }
+
+    .split-handle-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--kc-luz-manana);
+      color: var(--kc-acero-pizarra);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Etiquetas flotantes sobre el modelo 3D (ubicadas en bandas verticales distintas para cero solapamiento) */
+    .floating-tag {
+      position: absolute;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 0.44rem 0.68rem;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1px solid rgba(244, 243, 239, 0.25);
+      background-color: rgba(22, 27, 31, 0.88);
+      color: var(--kc-luz-manana);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .floating-tag:hover,
+    .floating-tag.is-active {
+      transform: translateY(-2px);
+      border-color: var(--kc-luz-manana);
+    }
+
+    /* Etiqueta de alerta exclusivamente en #D97736 */
+    .floating-tag.tag-alert {
+      background-color: var(--kc-ambar-accion);
+      color: var(--kc-grafito-tecnico);
+      border-color: rgba(22, 27, 31, 0.28);
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(217, 119, 54, 0.42);
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tag-dot-alert {
+      background-color: var(--kc-grafito-tecnico);
+    }
+
+    .tag-dot-ok {
+      background-color: var(--kc-azul-plano);
+    }
+
+    .tag-dot-review {
+      background-color: var(--kc-hormigon-visto);
+    }
+
+    .pos-bano {
+      top: 8%;
+      right: 3.5%;
+    }
+
+    .pos-ventanas {
+      bottom: 23%;
+      left: 3.5%;
+    }
+
+    .pos-cuadro {
+      bottom: 6%;
+      right: 3.5%;
+    }
+
+    @media (max-width: 420px) {
+      .floating-tag {
+        font-size: 0.65rem;
+        padding: 0.38rem 0.55rem;
+      }
+    }
+
+    /* Zonas resaltables dentro del SVG 3D */
+    .room-zone {
+      transition: opacity 0.22s ease, stroke-width 0.22s ease;
+    }
+
+    .room-zone.is-selected {
+      stroke-width: 2.8;
+      filter: drop-shadow(0 0 8px rgba(59, 122, 140, 0.55));
+    }
+
+    /* Barra inferior del visor: Inspector de etiqueta + Deslizador */
+    .showcase-footer {
+      padding: 0.8rem 1rem 0.95rem;
+      background-color: var(--kc-acero-profundo);
+      border-top: 1px solid rgba(142, 151, 156, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .tag-inspector {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.81rem;
+      color: rgba(244, 243, 239, 0.88);
+      background-color: rgba(244, 243, 239, 0.05);
+      border: 1px solid rgba(142, 151, 156, 0.2);
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      min-height: 46px;
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: #7CC2D4;
+      white-space: nowrap;
+      margin-top: 0.1rem;
+    }
+
+    .slider-control {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--kc-hormigon-visto);
+    }
+
+    .compare-range {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(142, 151, 156, 0.28);
+      cursor: ew-resize;
+    }
+
+    .compare-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--kc-luz-manana);
+      border: 2.5px solid var(--kc-azul-plano);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      cursor: ew-resize;
+    }
+
+    .compare-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--kc-luz-manana);
+      border: 2.5px solid var(--kc-azul-plano);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      cursor: ew-resize;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    @media (min-width: 980px) {
+      .hero {
+        padding: 2.75rem 0 4.5rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 2.75rem;
+        align-items: center;
+      }
+      .waitlist-card {
+        padding: 1.45rem;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIONES COMUNES
+       ========================================================================== */
+    .section {
+      padding: 4.25rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--kc-superficie-blanca);
+      border-top: 1px solid var(--kc-borde-suave);
+      border-bottom: 1px solid var(--kc-borde-suave);
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--kc-azul-plano);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--kc-texto-secundario);
+    }
+
+    /* ==========================================================================
+       3. CÓMO FUNCIONA (3 PASOS)
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 820px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .step-card {
+      background-color: var(--kc-superficie-blanca);
+      border: 1px solid var(--kc-borde-suave);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      position: relative;
+      box-shadow: 0 8px 24px -14px rgba(22, 27, 31, 0.08);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--kc-acero-pizarra);
+      background-color: var(--kc-luz-manana);
+      border: 1px solid var(--kc-borde-fuerte);
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .step-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--kc-azul-soft);
+      color: var(--kc-acero-pizarra);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--kc-texto-secundario);
+    }
+
+    .step-meta {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--kc-borde-suave);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--kc-azul-plano);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       4. QUÉ INCLUYE TU GEMELO DIGITAL VIVO (4 PIEZAS CLAVE)
+       ========================================================================== */
+    .features-bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 780px) {
+      .features-bento {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .feature-card {
+      background-color: var(--kc-luz-manana);
+      border: 1px solid var(--kc-borde-suave);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .feature-copy h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .feature-copy p {
+      font-size: 0.94rem;
+      color: var(--kc-texto-secundario);
+    }
+
+    .feature-preview {
+      background-color: var(--kc-superficie-blanca);
+      border: 1px solid var(--kc-borde-suave);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .preview-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      background-color: var(--kc-luz-manana);
+      color: var(--kc-acero-pizarra);
+      border: 1px solid var(--kc-borde-fuerte);
+    }
+
+    /* Etiqueta de alerta en sección Qué incluye (#D97736 permitido por ser etiqueta de alerta) */
+    .mini-pill-alert {
+      background-color: var(--kc-ambar-accion);
+      color: var(--kc-grafito-tecnico);
+      border-color: var(--kc-ambar-accion);
+      font-weight: 600;
+    }
+
+    .preview-health-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .preview-health-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: var(--kc-acero-pizarra);
+    }
+
+    .preview-health-score {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--kc-acero-pizarra);
+    }
+
+    .preview-bar-full {
+      width: 100%;
+      height: 10px;
+      background-color: rgba(142, 151, 156, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .preview-bar-fill {
+      width: 84%;
+      height: 100%;
+      background-color: var(--kc-azul-plano);
+      border-radius: 999px;
+    }
+
+    .timeline-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      color: var(--kc-acero-pizarra);
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed rgba(142, 151, 156, 0.3);
+    }
+
+    .timeline-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .timeline-tag {
+      color: var(--kc-azul-plano);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       5. DOS CAMINOS CLAROS: B2C + B2B EN #1F303E
+       ========================================================================== */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .paths-grid {
+        grid-template-columns: 1fr 1.08fr;
+        gap: 1.75rem;
+      }
+    }
+
+    .path-card {
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.6rem;
+    }
+
+    @media (min-width: 640px) {
+      .path-card {
+        padding: 2.35rem 2.15rem;
+      }
+    }
+
+    .path-b2c {
+      background-color: var(--kc-superficie-blanca);
+      border: 1px solid var(--kc-borde-fuerte);
+      box-shadow: var(--shadow-card);
+    }
+
+    .path-b2b {
+      background-color: var(--kc-acero-pizarra);
+      color: var(--kc-luz-manana);
+      border: 1px solid rgba(142, 151, 156, 0.3);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .path-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+    }
+
+    .path-b2c .path-badge {
+      background-color: var(--kc-luz-manana);
+      color: var(--kc-acero-pizarra);
+      border: 1px solid var(--kc-borde-fuerte);
+    }
+
+    .path-b2b .path-badge {
+      background-color: rgba(59, 122, 140, 0.26);
+      color: #9AD5E4;
+      border: 1px solid rgba(154, 213, 228, 0.32);
+    }
+
+    .path-card h3 {
+      font-size: clamp(1.38rem, 2.5vw, 1.7rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .path-b2b h3 {
+      color: var(--kc-luz-manana);
+    }
+
+    .path-intro {
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .path-b2c .path-intro {
+      color: var(--kc-texto-secundario);
+    }
+
+    .path-b2b .path-intro {
+      color: rgba(244, 243, 239, 0.84);
+    }
+
+    .path-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .path-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.93rem;
+      line-height: 1.48;
+    }
+
+    .path-b2c .path-list li {
+      color: var(--kc-grafito-tecnico);
+    }
+
+    .path-b2b .path-list li {
+      color: rgba(244, 243, 239, 0.92);
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .path-b2c .check-icon {
+      background-color: var(--kc-azul-soft);
+      color: var(--kc-acero-pizarra);
+    }
+
+    .path-b2b .check-icon {
+      background-color: rgba(59, 122, 140, 0.35);
+      color: #FFFFFF;
+    }
+
+    .path-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(142, 151, 156, 0.25);
+    }
+
+    .path-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .path-b2c .path-note {
+      color: var(--kc-texto-secundario);
+    }
+
+    .path-b2b .path-note {
+      color: var(--kc-hormigon-claro);
+    }
+
+    /* ==========================================================================
+       6. FAQ DESPLEGABLE (ACORDEÓN)
+       ========================================================================== */
+    .faq-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .faq-header-centered {
+      text-align: center;
+      margin: 0 auto 2.3rem;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background-color: var(--kc-luz-manana);
+      border: 1px solid var(--kc-borde-fuerte);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .faq-item[open] {
+      background-color: var(--kc-superficie-blanca);
+      border-color: var(--kc-azul-plano);
+      box-shadow: 0 10px 26px -16px rgba(22, 27, 31, 0.14);
+    }
+
+    .faq-question {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.3rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--kc-grafito-tecnico);
+      cursor: pointer;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--kc-superficie-blanca);
+      border: 1px solid var(--kc-borde-fuerte);
+      color: var(--kc-acero-pizarra);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--kc-acero-pizarra);
+      color: var(--kc-luz-manana);
+      border-color: var(--kc-acero-pizarra);
+    }
+
+    .faq-answer {
+      padding: 0 1.3rem 1.25rem;
+      font-size: 0.95rem;
+      color: var(--kc-texto-secundario);
+      line-height: 1.6;
+    }
+
+    .faq-answer a {
+      color: var(--kc-azul-plano);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       7. CTA FINAL + FOOTER LIMPIO
+       ========================================================================== */
+    .final-cta-section {
+      padding: 4rem 0;
+    }
+
+    .final-cta-box {
+      background-color: var(--kc-acero-pizarra);
+      color: var(--kc-luz-manana);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-dark);
+      border: 1px solid rgba(142, 151, 156, 0.28);
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(59, 122, 140, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 90%, rgba(59, 122, 140, 0.18), transparent 40%);
+    }
+
+    @media (min-width: 720px) {
+      .final-cta-box {
+        padding: 3.4rem 3rem;
+      }
+    }
+
+    .final-cta-box h2 {
+      color: var(--kc-luz-manana);
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+      max-width: 24ch;
+      margin: 0 auto 0.8rem;
+    }
+
+    .final-cta-box p {
+      color: rgba(244, 243, 239, 0.84);
+      max-width: 52ch;
+      margin: 0 auto 1.65rem;
+      font-size: 1rem;
+    }
+
+    .final-cta-meta {
+      margin-top: 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--kc-hormigon-claro);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--kc-grafito-tecnico);
+      color: var(--kc-luz-manana);
+      padding: 3rem 0 2.25rem;
+      border-top: 1px solid rgba(142, 151, 156, 0.2);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(142, 151, 156, 0.2);
+    }
+
+    @media (min-width: 820px) {
+      .footer-grid {
+        grid-template-columns: 1.3fr 0.8fr 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .footer-brand .brand-logo {
+      color: var(--kc-luz-manana);
+      margin-bottom: 0.55rem;
+    }
+
+    .footer-descriptor {
+      font-size: 0.94rem;
+      color: rgba(244, 243, 239, 0.85);
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-origin {
+      font-size: 0.8rem;
+      color: var(--kc-hormigon-visto);
+      max-width: 42ch;
+    }
+
+    .footer-heading {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--kc-hormigon-visto);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links,
+    .social-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a,
+    .footer-links button,
+    .social-links a {
+      color: rgba(244, 243, 239, 0.86);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover,
+    .social-links a:hover {
+      color: #87C7D8;
+    }
+
+    .social-handle {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--kc-hormigon-visto);
+    }
+
+    .footer-bottom {
+      padding-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--kc-hormigon-visto);
+    }
+
+    /* ==========================================================================
+       MODALES LEGALES (AVISO LEGAL Y POLÍTICA DE PRIVACIDAD)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(22, 27, 31, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--kc-superficie-blanca);
+      color: var(--kc-grafito-tecnico);
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--kc-borde-fuerte);
+      box-shadow: var(--shadow-dark);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.4rem;
+      border-bottom: 1px solid var(--kc-borde-suave);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--kc-luz-manana);
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--kc-borde-fuerte);
+      background-color: var(--kc-superficie-blanca);
+      color: var(--kc-grafito-tecnico);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.4rem;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      color: var(--kc-texto-secundario);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .modal-body h4 {
+      font-size: 0.96rem;
+      color: var(--kc-acero-pizarra);
+      margin-top: 0.35rem;
+    }
+
+    .modal-placeholder-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background-color: var(--kc-luz-manana);
+      border: 1px dashed var(--kc-borde-fuerte);
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      color: var(--kc-acero-pizarra);
+    }
+
+    /* ==========================================================================
+       V2 · AJUSTES DE PRODUCCIÓN
+       ========================================================================== */
+    /* Barra superior: reto público */
+    .top-bar {
+      background-color: var(--kc-acero-profundo);
+      color: var(--kc-luz-manana);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      letter-spacing: 0.01em;
+    }
+    .top-bar strong { color: #9AD5E4; font-weight: 600; }
+    .top-bar .top-bar-sep { opacity: 0.5; margin: 0 0.35rem; }
+    .top-bar span, .top-bar strong { white-space: nowrap; }
+    @media (max-width: 520px) { .top-bar .top-bar-sep { display: none; } .top-bar strong, .top-bar span { display: block; } }
+
+    /* Cabecera móvil: sin CTA, logo + menú en una sola fila */
+    @media (max-width: 640px) {
+      .header-actions .header-cta { display: none; }
+      .brand-logo { font-size: 1.18rem; }
+    }
+    .nav-mobile-list a.mobile-nav-cta {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.6rem;
+      padding: 0.85rem 1rem;
+      border-bottom: none;
+      border-radius: var(--radius-sm);
+      background-color: var(--kc-ambar-accion);
+      color: var(--kc-grafito-tecnico);
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+    @media (min-width: 641px) {
+      .nav-mobile-list a.mobile-nav-cta { display: none; }
+    }
+
+    /* Banda de misión: todos ganan */
+    .mission-band {
+      background-color: var(--kc-acero-pizarra);
+      color: var(--kc-luz-manana);
+      padding: 2.25rem 0;
+      background-image: radial-gradient(circle at 90% 0%, rgba(59, 122, 140, 0.30), transparent 50%);
+    }
+    .mission-inner {
+      display: grid;
+      gap: 1.1rem;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .mission-inner { grid-template-columns: 1.25fr 1fr; gap: 3rem; }
+    }
+    .mission-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9AD5E4;
+      margin-bottom: 0.5rem;
+    }
+    .mission-title {
+      color: var(--kc-luz-manana);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+    .mission-text {
+      color: rgba(244, 243, 239, 0.86);
+      font-size: 0.97rem;
+      max-width: 56ch;
+    }
+    .mission-chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .mission-chips li {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #D7ECF2;
+      border: 1px solid rgba(154, 213, 228, 0.38);
+      background-color: rgba(59, 122, 140, 0.18);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+    }
+    .mission-chips-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--kc-hormigon-claro);
+      margin-bottom: 0.65rem;
+    }
+
+    /* Sección de caminos: B2C ancho + 2 líneas B2B */
+    .path-b2c-wide {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas: "copy" "list" "foot";
+      gap: 1.4rem 3rem;
+      justify-content: initial;
+    }
+    .path-b2c-wide .path-copy { grid-area: copy; }
+    .path-b2c-wide .path-list { grid-area: list; }
+    .path-b2c-wide .path-footer { grid-area: foot; align-self: end; }
+    @media (min-width: 900px) {
+      .path-b2c-wide {
+        grid-template-columns: 1fr 1.1fr;
+        grid-template-areas: "copy list" "foot list";
+      }
+      .path-b2c-wide .path-list { align-self: center; }
+    }
+    .b2b-head {
+      margin: 2.5rem 0 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .b2b-head h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 800; }
+    .b2b-head p { color: var(--kc-texto-secundario); max-width: 70ch; font-size: 0.97rem; }
+    .paths-grid.b2b-grid { grid-template-columns: 1fr; }
+    @media (min-width: 900px) {
+      .paths-grid.b2b-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .path-b2b .path-intro { margin-bottom: 1rem; }
+    .flow-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      margin: 0 0 1.2rem;
+    }
+    @media (min-width: 520px) {
+      .flow-steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .flow-steps li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      background-color: rgba(244, 243, 239, 0.06);
+      border: 1px solid rgba(142, 151, 156, 0.32);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.83rem;
+      line-height: 1.38;
+      color: rgba(244, 243, 239, 0.94);
+    }
+    .flow-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #9AD5E4;
+      letter-spacing: 0.05em;
+    }
+    .path-b2b .path-footer .btn-cta { align-self: flex-start; }
+    .final-cta-mission {
+      display: inline-block;
+      margin-top: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #D7ECF2;
+      border: 1px solid rgba(154, 213, 228, 0.38);
+      background-color: rgba(59, 122, 140, 0.2);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+    }
+    .final-cta-mission strong { color: #FFFFFF; font-weight: 600; }
+
+
+    /* Anti-desbordamiento horizontal en móvil: las columnas del hero pueden encoger */
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); } }
+    .hero-copy-col, .hero-visual-col, .twin-showcase { min-width: 0; }
+    /* Kicker de sección: azul más profundo para contraste AA sobre Luz de Mañana */
+    .section-kicker { color: #2D6575; }
+
+    /* Campos legales pendientes de completar */
+    .pending-field {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background-color: var(--kc-ambar-soft);
+      color: var(--kc-grafito-tecnico);
+      border: 1px dashed var(--kc-ambar-accion);
+      border-radius: 4px;
+      padding: 0.04rem 0.3rem;
+      white-space: normal;
+    }
+    .modal-updated {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--kc-texto-secundario);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" role="note"><strong>Reto: 1 millón de casas digitalizadas</strong><span class="top-bar-sep" aria-hidden="true">·</span><span class="mono">0 de 1.000.000</span></div>
+
+  <!-- ========================================================================
+       1. HEADER LIMPIO
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="KensoCare — Inicio">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1F303E"/>
+          <path d="M18 6.8L28 12.6V23.4L18 29.2L8 23.4V12.6L18 6.8Z" stroke="#F4F3EF" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 6.8V18M18 18L28 12.6M18 18L8 12.6M18 18V29.2" stroke="#3B7A8C" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="2.3" fill="#F4F3EF"/>
+        </svg>
+        <span>Kenso<span class="brand-logo-care">Care</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="#como-funciona" class="nav-link">Cómo funciona</a>
+        <a href="#profesionales" class="nav-link">Profesionales</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#registro" class="btn-cta header-cta" data-scroll-to-form>Solicitar acceso gratis</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobileNav" aria-label="Navegación móvil">
+      <ul class="nav-mobile-list">
+        <li><a href="#como-funciona" class="mobile-nav-link">Cómo funciona</a></li>
+        <li><a href="#profesionales" class="mobile-nav-link">Profesionales</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+        <li><a href="#registro" class="mobile-nav-link mobile-nav-cta" data-scroll-to-form>Solicitar acceso gratis</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- ======================================================================
+         2. HERO (ABOVE THE FOLD)
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+
+        <!-- Columna Izquierda: Propuesta de valor + Formulario único -->
+        <div class="hero-copy-col">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Acceso anticipado · España</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">Graba 2 minutos. Conoce tu casa para siempre.</h1>
+
+          <p class="hero-subtitle">
+            <strong>El gemelo digital de tu propiedad.</strong> Envía un vídeo de 2 minutos de tu casa grabado con el móvil y recibe <strong>tu modelo 3D gratis en 48 h</strong>, con etiquetas de estado y barra de salud para vender, alquilar, asegurar o reformar con datos reales.
+          </p>
+
+          <!-- Tarjeta de Formulario Único -->
+          <div class="waitlist-card" id="registro">
+            <div class="form-context-banner" id="b2bBanner" role="status">
+              <span id="b2bBannerText">Piloto profesional de 30 días seleccionado</span>
+              <span aria-hidden="true">✓</span>
+            </div>
+
+            <form id="waitlistForm" class="waitlist-form" novalidate>
+              <!-- Campo honeypot antispam -->
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="website_hp">No rellenar este campo</label>
+                <input type="text" id="website_hp" name="_gotcha" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="field-group">
+                <label for="email" class="field-label">Tu correo electrónico</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="field-input"
+                  placeholder="nombre@ejemplo.es"
+                  autocomplete="email"
+                  required
+                >
+                <span class="field-error" id="emailError" role="alert">Introduce un correo electrónico válido.</span>
+              </div>
+
+              <div class="form-row-2col">
+                <div class="field-group">
+                  <label for="perfil" class="field-label">Tu perfil</label>
+                  <select id="perfil" name="perfil" class="field-select" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="Propietario">Propietario</option>
+                    <option value="Vendedor">Vendedor</option>
+                    <option value="Comprador">Comprador</option>
+                    <option value="Arrendador">Arrendador</option>
+                    <option value="Inmobiliaria / Administrador de fincas">Inmobiliaria / Administrador de fincas</option>
+                    <option value="Profesional de gremios / reformas">Profesional de gremios / reformas</option>
+                  </select>
+                  <span class="field-error" id="perfilError" role="alert">Selecciona tu perfil.</span>
+                </div>
+
+                <div class="field-group">
+                  <label for="ciudad" class="field-label">Ciudad</label>
+                  <input
+                    type="text"
+                    id="ciudad"
+                    name="ciudad"
+                    class="field-input"
+                    placeholder="Ej. Madrid, Cádiz…"
+                    autocomplete="address-level2"
+                    required
+                  >
+                  <span class="field-error" id="ciudadError" role="alert">Indica tu ciudad o municipio.</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="checkbox-group">
+                  <input type="checkbox" id="privacidad" name="privacidad" required>
+                  <label for="privacidad" class="checkbox-label">
+                    Acepto la <button type="button" class="inline-modal-trigger" data-open-modal="modalPrivacidad">Política de Privacidad</button> para que KensoCare gestione mi plaza y me escriba con las instrucciones para mi modelo 3D (RGPD).
+                  </label>
+                </div>
+                <span class="field-error" id="privacidadError" role="alert">Debes aceptar la Política de Privacidad para continuar.</span>
+              </div>
+
+              <span class="field-error" id="networkError" role="alert">No hemos podido registrar tu solicitud en este momento. Inténtalo de nuevo o escríbenos a hola@kensocare.es.</span>
+
+              <button type="submit" class="btn-cta form-submit-btn" id="submitBtn">
+                Quiero mi modelo 3D gratis
+              </button>
+
+              <div class="form-microcopy">
+                <span>0 € en lanzamiento</span>
+                <span>·</span>
+                <span>Sin cámaras especiales</span>
+                <span>·</span>
+                <span>Entrega en 48 h</span>
+              </div>
+            </form>
+
+            <!-- Estado de Confirmación Elegante en Pantalla -->
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <span class="success-badge">✓ SOLICITUD REGISTRADA</span>
+              <h3 id="successHeading">Ya estás en la lista de acceso anticipado</h3>
+              <p id="successMessage">
+                ¡Te hemos apuntado! En cuanto abramos tu plaza te escribiremos para pedirte tu vídeo de 2 minutos.
+              </p>
+              <div class="success-summary" id="successSummary"></div>
+              <div class="success-actions">
+                <button type="button" class="btn-secondary" id="shareSiteBtn">Copiar enlace de KensoCare</button>
+                <button type="button" class="btn-reset-link" id="resetFormBtn">Registrar otro inmueble o correo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Activo Visual Interactivo (Pestañas + Deslizador) -->
+        <div class="hero-visual-col">
+          <div class="twin-showcase" id="twinShowcase" aria-label="Demostración interactiva de vídeo de móvil a gemelo digital 3D">
+
+            <!-- Pestañas de contraste -->
+            <div class="showcase-topbar">
+              <div class="showcase-tabs" role="tablist" aria-label="Cambiar vista entre vídeo con móvil y gemelo digital 3D">
+                <button
+                  type="button"
+                  role="tab"
+                  id="tabVideo"
+                  class="showcase-tab"
+                  aria-selected="false"
+                  aria-controls="stageViewport"
+                  data-view="video"
+                >
+                  1. Vídeo con móvil (02:00)
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab3D"
+                  class="showcase-tab"
+                  aria-selected="true"
+                  aria-controls="stageViewport"
+                  data-view="twin"
+                >
+                  2. Gemelo digital 3D vivo
+                </button>
+              </div>
+            </div>
+
+            <!-- Barra de datos técnicos en IBM Plex Mono -->
+            <div class="telemetry-strip">
+              <div class="telemetry-item">
+                <span class="telemetry-label">SUP. ESTIMADA:</span>
+                <span class="telemetry-value">86,4 m²</span>
+              </div>
+              <div class="telemetry-item health-meter" aria-label="Barra de salud de la vivienda: 84 sobre 100">
+                <span class="telemetry-label">SALUD:</span>
+                <div class="health-bar-track" aria-hidden="true">
+                  <div class="health-bar-fill"></div>
+                </div>
+                <span class="telemetry-value">84/100</span>
+              </div>
+            </div>
+
+            <!-- Escenario visual interactivo -->
+            <div class="stage-viewport" id="stageViewport">
+
+              <!-- CAPA 1: 1. Vídeo con móvil (02:00) -->
+              <div class="stage-layer layer-video" aria-label="Vista de grabación con móvil">
+                <svg class="scene-svg" viewBox="0 0 560 385" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulación del encuadre de un móvil grabando un piso en 2 minutos">
+                  <!-- Perspectiva interior de vivienda grabada desde el móvil -->
+                  <rect width="560" height="385" fill="#1C2B38"/>
+                  <!-- Pared de fondo y paredes laterales en perspectiva -->
+                  <polygon points="0,0 135,72 135,288 0,385" fill="#253848"/>
+                  <polygon points="560,0 425,72 425,288 560,385" fill="#223443"/>
+                  <polygon points="0,0 560,0 425,72 135,72" fill="#2C4254"/>
+                  <polygon points="135,288 425,288 560,385 0,385" fill="#182530"/>
+                  <rect x="135" y="72" width="290" height="216" fill="#2A3E50" stroke="#4D6273" stroke-width="1.5"/>
+
+                  <!-- Ventana salón a la izquierda con entrada de luz -->
+                  <polygon points="28,76 112,108 112,244 28,284" fill="#F4F3EF" fill-opacity="0.18" stroke="#8E979C" stroke-width="2"/>
+                  <line x1="74" y1="93" x2="74" y2="262" stroke="#8E979C" stroke-width="1.5"/>
+                  <polygon points="28,284 112,244 250,310 110,365" fill="#F4F3EF" fill-opacity="0.06"/>
+
+                  <!-- Puerta abierta hacia el baño al fondo derecha -->
+                  <rect x="312" y="112" width="76" height="176" fill="#1F303E" stroke="#8E979C" stroke-width="1.5"/>
+                  <!-- Mancha sutil en esquina superior del baño vista en vídeo -->
+                  <ellipse cx="364" cy="132" rx="14" ry="8" fill="#D97736" fill-opacity="0.45"/>
+
+                  <!-- Cuadro eléctrico en pared derecha -->
+                  <rect x="458" y="142" width="38" height="52" rx="3" fill="#1A2833" stroke="#8E979C" stroke-width="1.5"/>
+                  <line x1="465" y1="158" x2="489" y2="158" stroke="#8E979C" stroke-width="2"/>
+                  <line x1="465" y1="170" x2="484" y2="170" stroke="#8E979C" stroke-width="2"/>
+
+                  <!-- Ruta de grabación a pie en el suelo -->
+                  <path d="M265 362 C255 320, 225 295, 235 262 C245 230, 325 235, 345 205" stroke="#3B7A8C" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+                  <circle cx="345" cy="205" r="5" fill="#3B7A8C"/>
+
+                  <!-- Guías del visor de cámara del móvil -->
+                  <path d="M52 68 H36 V84 M508 68 H524 V84 M52 316 H36 V300 M508 316 H524 V300" stroke="#F4F3EF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="272" y1="192" x2="288" y2="192" stroke="#F4F3EF" stroke-opacity="0.4" stroke-width="1.2"/>
+                  <line x1="280" y1="184" x2="280" y2="200" stroke="#F4F3EF" stroke-opacity="0.4" stroke-width="1.2"/>
+                </svg>
+
+                <div class="video-hud-top">
+                  <span class="rec-pill"><span class="rec-dot"></span> REC · 02:00</span>
+                  <span class="rec-pill">MÓVIL ESTÁNDAR · 1080p</span>
+                </div>
+                <div class="video-hud-bottom">
+                  <span class="video-caption-pill">Paseo continuo a paso normal · Sin cámaras especiales</span>
+                </div>
+              </div>
+
+              <!-- CAPA 2: 2. Gemelo digital 3D vivo -->
+              <div class="stage-layer layer-3d" aria-label="Vista del gemelo digital 3D vivo">
+                <svg class="scene-svg" viewBox="0 0 560 385" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Volumen isométrico 3D de vivienda con estancias, cotas y puntos de estado">
+                  <!-- Cotas técnicas exteriores -->
+                  <g stroke="#8E979C" stroke-opacity="0.48" stroke-width="1">
+                    <line x1="76" y1="228" x2="278" y2="336" stroke-dasharray="4 4"/>
+                    <line x1="292" y1="336" x2="492" y2="226" stroke-dasharray="4 4"/>
+                  </g>
+                  <text x="148" y="302" fill="#8E979C" font-family="IBM Plex Mono, monospace" font-size="11" transform="rotate(28 148 302)">10,80 m</text>
+                  <text x="392" y="304" fill="#8E979C" font-family="IBM Plex Mono, monospace" font-size="11" transform="rotate(-28 392 304)">8,00 m</text>
+
+                  <!-- Losa base isométrica 3D de la vivienda -->
+                  <polygon points="280,68 486,174 280,296 74,186" fill="#203444" stroke="#3B7A8C" stroke-width="2"/>
+                  <!-- Canto de espesor del forjado 3D -->
+                  <polygon points="74,186 280,296 280,310 74,200" fill="#15232E" stroke="#3B7A8C" stroke-width="1.2"/>
+                  <polygon points="486,174 280,296 280,310 486,188" fill="#121E28" stroke="#3B7A8C" stroke-width="1.2"/>
+
+                  <!-- Paredes traseras levantadas en volumen 3D -->
+                  <polygon points="280,68 280,24 74,142 74,186" fill="#2A465A" fill-opacity="0.55" stroke="#5399AE" stroke-width="1.6"/>
+                  <polygon points="280,68 280,24 486,130 486,174" fill="#243D4F" fill-opacity="0.55" stroke="#5399AE" stroke-width="1.6"/>
+
+                  <!-- ZONA BAÑO (Superior derecha en isométrico) -->
+                  <g id="zone-bano" class="room-zone is-selected">
+                    <polygon points="280,68 408,134 336,176 208,110" fill="#3B7A8C" fill-opacity="0.18" stroke="#6BB5CA" stroke-width="1.8"/>
+                    <!-- Tabique interior baño -->
+                    <polygon points="336,176 336,138 208,72 208,110" fill="#3B7A8C" fill-opacity="0.22" stroke="#5399AE" stroke-width="1.3"/>
+                    <!-- Punto de humedad detectada en esquina baño (#D97736 alerta) -->
+                    <ellipse cx="352" cy="108" rx="16" ry="9" fill="#D97736" fill-opacity="0.38" stroke="#D97736" stroke-width="1.6"/>
+                    <circle cx="352" cy="108" r="5" fill="#D97736"/>
+                    <circle cx="352" cy="108" r="10" stroke="#D97736" stroke-width="1.5" stroke-opacity="0.7"/>
+                  </g>
+
+                  <!-- ZONA SALÓN Y VENTANAS DOBLE CRISTAL (Inferior izquierda) -->
+                  <g id="zone-ventanas" class="room-zone">
+                    <polygon points="208,110 336,176 218,246 74,186" fill="#3B7A8C" fill-opacity="0.12" stroke="#5399AE" stroke-width="1.6"/>
+                    <!-- Muro fachada con gran ventanal doble cristal -->
+                    <polygon points="74,186 74,146 196,210 196,250" fill="#2A495E" fill-opacity="0.45" stroke="#5399AE" stroke-width="1.5"/>
+                    <polygon points="96,188 96,162 174,203 174,229" fill="#77C3D8" fill-opacity="0.35" stroke="#9FE0F2" stroke-width="2"/>
+                    <!-- Mobiliario wireframe salón (mesa + sofá) -->
+                    <polygon points="184,166 232,190 206,206 158,182" fill="none" stroke="#8E979C" stroke-opacity="0.65" stroke-width="1.2"/>
+                    <circle cx="136" cy="196" r="5" fill="#3B7A8C" stroke="#F4F3EF" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- ZONA RECIBIDOR Y CUADRO ELÉCTRICO (Inferior derecha) -->
+                  <g id="zone-cuadro" class="room-zone">
+                    <polygon points="336,176 486,174 280,296 218,246" fill="#3B7A8C" fill-opacity="0.10" stroke="#5399AE" stroke-width="1.6"/>
+                    <!-- Tabique recibidor y cuadro eléctrico -->
+                    <polygon points="382,236 382,196 456,152 456,192" fill="#274255" fill-opacity="0.52" stroke="#6BB5CA" stroke-width="1.5"/>
+                    <rect x="410" y="176" width="16" height="20" rx="2" transform="skewY(-28) translate(0, 222)" fill="#1F303E" stroke="#F4F3EF" stroke-width="1.4"/>
+                    <circle cx="418" cy="194" r="5" fill="#8E979C" stroke="#F4F3EF" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- Etiquetas de estancias discretas en plano -->
+                  <text x="195" y="175" fill="#F4F3EF" fill-opacity="0.72" font-family="IBM Plex Mono, monospace" font-size="10">SALÓN · 28,2 m²</text>
+                  <text x="292" y="126" fill="#F4F3EF" fill-opacity="0.72" font-family="IBM Plex Mono, monospace" font-size="10">BAÑO · 5,6 m²</text>
+                  <text x="282" y="236" fill="#F4F3EF" fill-opacity="0.72" font-family="IBM Plex Mono, monospace" font-size="10">ACCESO · 11,4 m²</text>
+                </svg>
+
+                <!-- 3 Etiquetas flotantes interactivas requeridas -->
+                <button
+                  type="button"
+                  class="floating-tag tag-alert pos-bano is-active"
+                  data-zone="bano"
+                  data-detail="Baño · Pared norte: indicio de humedad por condensación (~0,4 m²). Conviene revisar ventilación y sellado."
+                >
+                  <span class="tag-dot tag-dot-alert" aria-hidden="true"></span>
+                  <span>Humedad detectada · Baño</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="floating-tag pos-ventanas"
+                  data-zone="ventanas"
+                  data-detail="Salón · Carpintería exterior con doble acristalamiento y cierre estanco en buen estado de conservación."
+                >
+                  <span class="tag-dot tag-dot-ok" aria-hidden="true"></span>
+                  <span>Ventanas doble cristal · OK</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="floating-tag pos-cuadro"
+                  data-zone="cuadro"
+                  data-detail="Recibidor · Cuadro eléctrico funcional sin protector de sobretensiones. Recomendable revisión preventiva."
+                >
+                  <span class="tag-dot tag-dot-review" aria-hidden="true"></span>
+                  <span>Cuadro eléctrico · Revisar</span>
+                </button>
+              </div>
+
+              <!-- Divisor visual de comparación al arrastrar el deslizador -->
+              <div class="split-divider" id="splitDivider" aria-hidden="true">
+                <div class="split-handle-badge">↔</div>
+              </div>
+            </div>
+
+            <!-- Pie interactivo: Inspector de etiqueta + Deslizador Vídeo <-> 3D -->
+            <div class="showcase-footer">
+              <div class="tag-inspector" id="tagInspector" aria-live="polite">
+                <span class="inspector-kicker" id="inspectorKicker">DETALLE 3D:</span>
+                <span id="inspectorText">Baño · Pared norte: indicio de humedad por condensación (~0,4 m²). Conviene revisar ventilación y sellado.</span>
+              </div>
+
+              <div class="slider-control">
+                <span>Vídeo 02:00</span>
+                <input
+                  type="range"
+                  id="compareSlider"
+                  class="compare-range"
+                  min="0"
+                  max="100"
+                  value="100"
+                  aria-label="Deslizar para comparar el vídeo con móvil y el gemelo digital 3D"
+                >
+                <span>Gemelo 3D</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MISIÓN: EL SECTOR EN CRISIS, TODOS GANAN
+         ====================================================================== -->
+    <section class="mission-band" aria-labelledby="mission-heading">
+      <div class="container mission-inner">
+        <div>
+          <p class="mission-kicker">Por qué existe KensoCare</p>
+          <h2 id="mission-heading" class="mission-title">El sector inmobiliario está en crisis. Con transparencia, todos ganamos.</h2>
+          <p class="mission-text">
+            Cuando todos ven el mismo estado real de una vivienda, se acaban las visitas en balde, las sorpresas y las dudas. Nuestro reto público: <strong>digitalizar 1 millón de casas</strong> y que nadie compre, alquile, asegure o reforme a ciegas.
+          </p>
+        </div>
+        <div>
+          <p class="mission-chips-label">Todos salen ganando:</p>
+          <ul class="mission-chips">
+            <li>Propietarios</li>
+            <li>Compradores</li>
+            <li>Inquilinos</li>
+            <li>Inmobiliarias</li>
+            <li>Gremios y reformas</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. CÓMO FUNCIONA (3 PASOS)
+         ====================================================================== -->
+    <section id="como-funciona" class="section" aria-labelledby="como-funciona-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Cómo funciona</span>
+          <h2 id="como-funciona-heading" class="section-title">De un vídeo con tu móvil al control real de tu vivienda</h2>
+          <p class="section-lead">
+            Sin visitas de técnicos, sin aparatos caros y sin complicaciones. Solo tu móvil y dos minutos recorriendo tu casa.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Paso 1 -->
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">PASO 01</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                  <circle cx="12" cy="18" r="1"></circle>
+                </svg>
+              </div>
+            </div>
+            <h3>1. Graba 2 min con tu móvil</h3>
+            <p>
+              Al apuntarte recibes una guía sencilla de 60 segundos. Enciende las luces, abre las puertas y camina a paso normal por cada estancia grabando un único vídeo continuo.
+            </p>
+            <div class="step-meta">Cualquier móvil actual · Sin sensores especiales</div>
+          </article>
+
+          <!-- Paso 2 -->
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">PASO 02</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+            </div>
+            <h3>2. Recibe tu modelo 3D en 48 h</h3>
+            <p>
+              Sube tu vídeo desde el enlace privado que te enviamos. En un plazo habitual de 48 horas tienes listo en tu correo el gemelo digital 3D navegable desde cualquier navegador.
+            </p>
+            <div class="step-meta">Enlace privado · Sin instalar aplicaciones</div>
+          </article>
+
+          <!-- Paso 3 -->
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">PASO 03</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+            </div>
+            <h3>3. Decide, repara o vende con datos reales</h3>
+            <p>
+              Consulta la barra de salud y sus etiquetas, pide presupuestos de reforma sin visitas en falso, documenta el estado al alquilar o enseña tu piso con transparencia antes de visitar.
+            </p>
+            <div class="step-meta">Compraventa · Alquiler · Seguros · Reformas</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. QUÉ INCLUYE TU GEMELO DIGITAL VIVO
+         ====================================================================== -->
+    <section id="que-incluye" class="section section-alt" aria-labelledby="incluye-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Qué incluye tu entrega</span>
+          <h2 id="incluye-heading" class="section-title">Mucho más que una visita virtual: un gemelo digital vivo</h2>
+          <p class="section-lead">
+            Las fotos estáticas envejecen al día siguiente. KensoCare organiza tu propiedad en cuatro piezas pensadas para proteger su valor con el paso del tiempo.
+          </p>
+        </div>
+
+        <div class="features-bento">
+          <!-- Pieza 1: Modelo 3D navegable -->
+          <article class="feature-card">
+            <div class="feature-copy">
+              <h3>1. Modelo 3D navegable</h3>
+              <p>
+                Recorre la distribución completa de tu casa, gira la vista en tres dimensiones y consulta dimensiones y superficie útil estimada por estancia desde el móvil o el ordenador.
+              </p>
+            </div>
+            <div class="feature-preview">
+              <div class="timeline-mini">
+                <div class="timeline-row">
+                  <span>VISTA DE PLANTA + VOLUMEN 3D</span>
+                  <span class="timeline-tag">86,4 m² est.</span>
+                </div>
+                <div class="timeline-row">
+                  <span>4 estancias · Altura libre media</span>
+                  <span>2,62 m</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pieza 2: Etiquetas de estado -->
+          <article class="feature-card">
+            <div class="feature-copy">
+              <h3>2. Etiquetas de estado</h3>
+              <p>
+                Cada hallazgo relevante queda situado exactamente en su habitación: cerramientos, instalaciones visibles, acabados o alertas tempranas como humedades y grietas para actuar a tiempo.
+              </p>
+            </div>
+            <div class="feature-preview">
+              <div class="preview-tags-list">
+                <span class="mini-pill mini-pill-alert">Humedad detectada · Baño</span>
+                <span class="mini-pill">Ventanas doble cristal · OK</span>
+                <span class="mini-pill">Cuadro eléctrico · Revisar</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pieza 3: Barra de salud -->
+          <article class="feature-card">
+            <div class="feature-copy">
+              <h3>3. Barra de salud de la vivienda</h3>
+              <p>
+                Una lectura directa de 0 a 100 sobre el estado general de conservación del inmueble, ideal para priorizar mantenimiento preventivo antes de que un desperfecto menor salga caro.
+              </p>
+            </div>
+            <div class="feature-preview">
+              <div class="preview-health-box">
+                <div class="preview-health-row">
+                  <span>ÍNDICE DE CONSERVACIÓN</span>
+                  <span class="preview-health-score">84/100</span>
+                </div>
+                <div class="preview-bar-full" aria-hidden="true">
+                  <div class="preview-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pieza 4: Historial vivo -->
+          <article class="feature-card">
+            <div class="feature-copy">
+              <h3>4. Historial vivo de la vivienda</h3>
+              <p>
+                Actualiza el modelo con un nuevo vídeo cada vez que hagas una reforma, cambie un inquilino o contrates un seguro. El libro de mantenimiento visual que acompaña a la propiedad.
+              </p>
+            </div>
+            <div class="feature-preview">
+              <div class="timeline-mini">
+                <div class="timeline-row">
+                  <span>Base inicial · Inventario 3D</span>
+                  <span class="timeline-tag">Registrado</span>
+                </div>
+                <div class="timeline-row">
+                  <span>Próximo hito · Reforma / Alquiler / Seguro</span>
+                  <span>Actualizable</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. DOS CAMINOS CLAROS: B2C + BLOQUE DESTACADO B2B EN #1F303E
+         ====================================================================== -->
+    <section id="profesionales" class="section" aria-labelledby="caminos-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Para quién es KensoCare</span>
+          <h2 id="caminos-heading" class="section-title">Un sector en crisis necesita que todos ganen</h2>
+          <p class="section-lead">
+            Tanto si quieres conocer y demostrar el estado real de tu vivienda como si vives de ella: inmobiliarias, administradores de fincas y gremios trabajan mejor con datos reales.
+          </p>
+        </div>
+
+        <div class="paths-stack">
+          <!-- Bloque B2C -->
+          <article class="path-card path-b2c path-b2c-wide">
+            <div class="path-copy">
+              <span class="path-badge">Particulares · Acceso anticipado</span>
+              <h3>Propietarios, vendedores, compradores y arrendadores</h3>
+              <p class="path-intro">
+                Elimina las dudas sobre cómo está realmente una casa antes de tomar decisiones importantes con tu patrimonio.
+              </p>
+            </div>
+            <ul class="path-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span><strong>Propietarios:</strong> ten un inventario visual completo para tu seguro de hogar, detecta mantenimiento pendiente y pide presupuestos de reforma con medidas orientativas.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span><strong>Vendedores y arrendadores:</strong> atrae visitas realmente interesadas mostrando el piso en 3D y deja prueba objetiva del estado al entregar y recoger llaves.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <span><strong>Compradores:</strong> revisa cada estancia con calma después de visitar un inmueble y comparte el modelo con familiares o reformistas antes de reservar.</span>
+              </li>
+            </ul>
+            <div class="path-footer">
+              <span class="path-note">Oferta de lanzamiento: 1 vivienda en 3D gratis · Entrega en 48 h</span>
+              <a href="#registro" class="btn-secondary" data-select-profile="Propietario">
+                Crear el modelo 3D de mi casa
+              </a>
+            </div>
+          </article>
+
+          <div class="b2b-head">
+            <span class="section-kicker">Para profesionales</span>
+            <h3>Dos líneas para quien trabaja con viviendas</h3>
+            <p>Menos desplazamientos, menos visitas que no llevan a nada y más proyectos cerrados: el profesional gana, el cliente gana.</p>
+          </div>
+
+          <div class="paths-grid b2b-grid">
+            <!-- B2B 1: Inmobiliarias y administradores de fincas -->
+            <article class="path-card path-b2b" id="b2b-inmobiliarias">
+              <div>
+                <span class="path-badge">Inmobiliarias y fincas · Piloto gratuito 30 días</span>
+                <h3>Inmobiliarias y administradores de fincas</h3>
+                <p class="path-intro">
+                  Digitaliza tu cartera o tus comunidades con el móvil de tu propio equipo, sin cámaras dedicadas ni desplazamientos de terceros.
+                </p>
+                <ul class="path-list">
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Captación diferenciada:</strong> enseña al propietario cómo presentarás su vivienda y publica anuncios con modelo 3D en 48 h.</span>
+                  </li>
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Menos visitas improductivas:</strong> el interesado recorre el piso antes de ir, y solo visitan quienes de verdad encajan.</span>
+                  </li>
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Transparencia total en venta y alquiler:</strong> el mismo estado real para propietario, comprador o inquilino. Y para fincas: portales, cubiertas, garajes y cuartos técnicos con trazabilidad visual.</span>
+                  </li>
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Piloto de 30 días sin coste:</strong> pruébalo en tus primeros inmuebles o en una comunidad, con soporte directo.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="path-footer">
+                <span class="path-note">Plazas de piloto abiertas en España · Sin permanencia</span>
+                <a href="#registro" class="btn-cta" data-select-profile="Inmobiliaria / Administrador de fincas">
+                  Solicitar piloto gratuito de 30 días
+                </a>
+              </div>
+            </article>
+
+            <!-- B2B 2: Profesionales de gremios y reformas -->
+            <article class="path-card path-b2b" id="b2b-gremios">
+              <div>
+                <span class="path-badge">Gremios y reformas · Acceso anticipado</span>
+                <h3>Profesionales de gremios y reformas</h3>
+                <p class="path-intro">
+                  Carpinteros, albañiles, fontaneros, electricistas y reformistas: presupuesta sin desplazarte en balde y demuestra la calidad de tu trabajo.
+                </p>
+                <ol class="flow-steps" aria-label="Cómo funciona un presupuesto telemático">
+                  <li><span class="flow-num">01 · TÚ</span><span>Envías un enlace a tu cliente</span></li>
+                  <li><span class="flow-num">02 · CLIENTE</span><span>Graba un vídeo de 2 min con su móvil</span></li>
+                  <li><span class="flow-num">03 · TÚ</span><span>Recibes el gemelo 3D con medidas y detalles</span></li>
+                </ol>
+                <ul class="path-list">
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Presupuestos telemáticos:</strong> mide y valora desde el taller o la furgoneta, sin visitas previas que no acaban en obra.</span>
+                  </li>
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Antes y después en 3D:</strong> enseña el estado inicial y el resultado final para demostrar tu calidad y cerrar más proyectos.</span>
+                  </li>
+                  <li>
+                    <span class="check-icon" aria-hidden="true">✓</span>
+                    <span><strong>Todos ganan:</strong> el cliente ahorra citas y esperas, y tú dedicas tu tiempo a las obras que sí vas a hacer.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="path-footer">
+                <span class="path-note">Acceso anticipado para profesionales · España</span>
+                <a href="#registro" class="btn-cta" data-select-profile="Profesional de gremios / reformas">
+                  Quiero presupuestar con KensoCare
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. FAQ DESPLEGABLE (ACORDEÓN)
+         ====================================================================== -->
+    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
+      <div class="container faq-wrapper">
+        <div class="section-header faq-header-centered">
+          <span class="section-kicker">Preguntas frecuentes</span>
+          <h2 id="faq-heading" class="section-title">Todo claro antes de grabar tu vídeo</h2>
+          <p class="section-lead">
+            Respuestas directas sobre privacidad, requisitos del móvil, plazos y funcionamiento del acceso anticipado.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>¿Qué ocurre con la privacidad de mi vídeo y de mi casa?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Tu vídeo y tu modelo 3D son privados por defecto. Utilizamos la grabación únicamente para generar tu gemelo digital y enviarte tu enlace de acceso. No publicamos tu vivienda, ni mostramos direcciones exactas ni compartimos el modelo con terceros sin tu permiso expreso. Además, puedes pedir la eliminación completa de tus archivos en cualquier momento escribiendo a <a href="mailto:hola@kensocare.es">hola@kensocare.es</a>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Hace falta una cámara especial o un móvil con sensor LiDAR?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              No. Te sirve cualquier móvil actual capaz de grabar vídeo estándar con buena iluminación. No necesitas sensor LiDAR, ni cámaras de 360 grados, ni trípodes. Cuando te escribamos para pedirte el vídeo te daremos tres consejos prácticos para que el recorrido salga nítido a la primera: buena luz, movimientos lentos y recorrer cada estancia.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Cuánto cuesta KensoCare durante el lanzamiento?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Es gratis. Durante este lanzamiento en acceso anticipado, entregamos tu primer modelo 3D con sus etiquetas iniciales y barra de salud a coste cero para particulares. Si eres inmobiliaria o administrador de fincas, puedes acceder a un piloto gratuito de 30 días sin compromiso de permanencia. Si eres profesional de gremios o reformas, apúntate en la lista y te contaremos las condiciones de acceso anticipado.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Cuánto tarda en entregarse el gemelo digital 3D?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Desde el momento en que subes tu vídeo de 2 minutos, revisamos y procesamos la vivienda para enviarte el enlace a tu gemelo digital en un plazo habitual de <strong>48 horas</strong>. Podrás abrirlo directamente desde el móvil, la tablet o el ordenador sin instalar nada.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Soy profesional de un gremio: ¿cómo funciona el presupuesto telemático?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Envías un enlace a tu cliente, él graba un vídeo de 2 minutos con su móvil y tú recibes el gemelo digital 3D con medidas y detalles para preparar el presupuesto sin desplazarte en balde. Además puedes guardar el antes y el después de cada trabajo para enseñar tu calidad a futuros clientes.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Qué pasa después de apuntarme en la lista de acceso?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Te hemos apuntado en la lista de acceso anticipado. En cuanto abramos tu plaza te escribiremos para pedirte tu vídeo de 2 minutos. Si te apuntas como inmobiliaria o administrador de fincas, te escribiremos personalmente para configurar tu piloto de 30 días con tus primeros inmuebles.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CTA FINAL
+         ====================================================================== -->
+    <section class="final-cta-section" aria-labelledby="cta-final-heading">
+      <div class="container">
+        <div class="final-cta-box">
+          <h2 id="cta-final-heading">Tu casa cambia con los años. Empieza hoy a tenerla bajo control.</h2>
+          <p>
+            Envía un vídeo de 2 minutos grabado con tu móvil y recibe gratis en 48 h el gemelo digital 3D vivo de tu propiedad.
+          </p>
+          <a href="#registro" class="btn-cta" data-scroll-to-form>
+            Quiero mi modelo 3D gratis
+          </a>
+          <div class="final-cta-meta">
+            Acceso anticipado en España · Particulares, inmobiliarias y gremios
+          </div>
+          <div class="final-cta-mission"><strong>Reto: 1 millón de casas digitalizadas</strong> · 0 de 1.000.000</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER LIMPIO
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#inicio" class="brand-logo">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="#263B4D"/>
+              <path d="M18 6.8L28 12.6V23.4L18 29.2L8 23.4V12.6L18 6.8Z" stroke="#F4F3EF" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M18 6.8V18M18 18L28 12.6M18 18L8 12.6M18 18V29.2" stroke="#5399AE" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="2.3" fill="#F4F3EF"/>
+            </svg>
+            <span>Kenso<span class="brand-logo-care">Care</span></span>
+          </a>
+          <p class="footer-descriptor">El gemelo digital de tu propiedad.</p>
+          <p class="footer-origin">
+            De <em>Kensetsu</em> (建設, precisión constructiva) + <em>Care</em> (cuidado continuo de cada inmueble).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contacto y legal</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hola@kensocare.es" class="mono">hola@kensocare.es</a></li>
+            <li><button type="button" data-open-modal="modalAvisoLegal">Aviso Legal</button></li>
+            <li><button type="button" data-open-modal="modalPrivacidad">Política de Privacidad</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Síguenos</h3>
+          <ul class="social-links">
+            <li>
+              <a href="https://www.tiktok.com/@kensocare" target="_blank" rel="noopener noreferrer">
+                <span>TikTok</span>
+                <span class="social-handle">@kensocare</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/kensocare.es/" target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span>
+                <span class="social-handle">@kensocare.es</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@kensocare" target="_blank" rel="noopener noreferrer">
+                <span>YouTube</span>
+                <span class="social-handle">@kensocare</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/kensocare" target="_blank" rel="noopener noreferrer">
+                <span>X</span>
+                <span class="social-handle">@kensocare</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/profile.php?id=61597267029260" target="_blank" rel="noopener noreferrer">
+                <span>Facebook</span>
+                <span class="social-handle">KensoCare</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/company/kensocare" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <span class="social-handle">/company/kensocare</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KensoCare · kensocare.es</span>
+        <span class="mono">España · Acceso anticipado</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL: AVISO LEGAL (Estructura lista para completar datos registrales)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalAvisoLegal" role="dialog" aria-modal="true" aria-labelledby="tituloAvisoLegal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="tituloAvisoLegal">Aviso Legal</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar Aviso Legal">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- TODO(Antonio): completar los campos "[Pendiente: …]" con los datos reales del titular antes de publicar -->
+        <p class="modal-updated">Última actualización: diciembre de 2026</p>
+        <h4>1. Datos identificativos del titular</h4>
+        <p>
+          En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa que el sitio web <strong>kensocare.es</strong> es operado bajo la marca <strong>KensoCare</strong> por <em class="pending-field">[Pendiente: Razón Social]</em>, con NIF <em class="pending-field">[Pendiente: NIF]</em> y domicilio a efectos de notificaciones en <em class="pending-field">[Pendiente: Domicilio]</em>. Correo electrónico de contacto: <a href="mailto:hola@kensocare.es">hola@kensocare.es</a>.
+        </p>
+        <h4>2. Objeto y carácter orientativo del servicio</h4>
+        <p>
+          KensoCare ofrece la creación de modelos 3D navegables e información visual orientativa sobre el estado de conservación de inmuebles a partir de grabaciones en vídeo enviadas por usuarios autorizados. Las superficies estimadas, etiquetas visuales e indicadores mostrados tienen finalidad informativa y de gestión patrimonial, y no sustituyen una tasación oficial homologada ni el dictamen presencial de un arquitecto o técnico colegiado.
+        </p>
+        <h4>3. Propiedad intelectual e industrial</h4>
+        <p>
+          El diseño, código fuente, logotipos, textos y elementos gráficos de KensoCare pertenecen a su titular o cuentan con autorización de uso, quedando prohibida su reproducción o distribución no autorizada. El usuario conserva la titularidad sobre los vídeos que remita de su inmueble.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: POLÍTICA DE PRIVACIDAD (RGPD / LOPDGDD)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalPrivacidad" role="dialog" aria-modal="true" aria-labelledby="tituloPrivacidad" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="tituloPrivacidad">Política de Privacidad (RGPD)</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar Política de Privacidad">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- TODO(Antonio): completar los campos "[Pendiente: …]" con los datos reales del responsable antes de publicar -->
+        <p class="modal-updated">Última actualización: diciembre de 2026</p>
+        <h4>1. Responsable del tratamiento</h4>
+        <p>
+          Responsable: <strong>KensoCare</strong> (<em class="pending-field">[Pendiente: Razón Social]</em> · NIF <em class="pending-field">[Pendiente: NIF]</em> · Domicilio: <em class="pending-field">[Pendiente: Domicilio]</em>). Contacto directo de privacidad: <a href="mailto:hola@kensocare.es">hola@kensocare.es</a>.
+        </p>
+        <h4>2. Finalidad y datos recogidos</h4>
+        <p>
+          Tratamos los datos solicitados en el formulario (correo electrónico, tipo de perfil y ciudad), así como los vídeos que decidas enviarnos posteriormente, exclusivamente para gestionar tu plaza en el acceso anticipado, el piloto profesional de 30 días o el acceso para gremios, escribirte con las instrucciones de grabación y entregarte el modelo 3D privado de tu propiedad.
+        </p>
+        <h4>3. Base jurídica y conservación</h4>
+        <p>
+          La base legal del tratamiento es tu consentimiento expreso al marcar la casilla del formulario (art. 6.1.a RGPD). Conservaremos tus datos mientras mantengas activa tu solicitud o tu gemelo digital, o hasta que solicites su supresión.
+        </p>
+        <h4>4. Destinatarios y derechos</h4>
+        <p>
+          No vendemos tus datos ni publicamos vídeos o modelos de viviendas de terceros sin autorización expresa. Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad enviando un correo a <a href="mailto:hola@kensocare.es">hola@kensocare.es</a>, así como presentar reclamación ante la Agencia Española de Protección de Datos (aepd.es).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA (Cero dependencias externas)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // ENVÍO DEL FORMULARIO · FORM_ENDPOINT = null  →  MODO VISTA PREVIA
+      // (muestra la confirmación en pantalla pero NO envía los datos a ningún sitio).
+      // Para activarlo en producción, sustituye null por UNA de estas opciones:
+      //   1) Formspree:  'https://formspree.io/f/XXXXXXXX'  (crea el formulario en formspree.io)
+      //   2) Webhook:    URL de Make / n8n / Zapier (recibe el JSON por POST)
+      //   3) PHP propio: '/api/lista-espera.php'  (script en tu hosting que acepte JSON por POST)
+      // =======================================================================
+      const FORM_ENDPOINT = null;
+
+      // Perfiles profesionales (muestran el aviso B2B del formulario)
+      const B2B_PROFILES = {
+        'Inmobiliaria / Administrador de fincas': 'Piloto profesional de 30 días seleccionado',
+        'Profesional de gremios / reformas': 'Acceso anticipado para profesionales seleccionado'
+      };
+
+      // -----------------------------------------------------------------------
+      // 1. MENÚ MÓVIL ACCESIBLE
+      // -----------------------------------------------------------------------
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        });
+
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. MAQUETA INTERACTIVA HERO (PESTAÑAS + DESLIZADOR + ETIQUETAS 3D)
+      // -----------------------------------------------------------------------
+      const showcase = document.getElementById('twinShowcase');
+      const tabVideo = document.getElementById('tabVideo');
+      const tab3D = document.getElementById('tab3D');
+      const compareSlider = document.getElementById('compareSlider');
+      const splitDivider = document.getElementById('splitDivider');
+      const floatingTags = document.querySelectorAll('.floating-tag');
+      const inspectorText = document.getElementById('inspectorText');
+      const inspectorKicker = document.getElementById('inspectorKicker');
+      const VIDEO_INSPECTOR_TEXT = 'Así de fácil: recorres tu casa a paso normal con tu móvil, sin cámaras ni aparatos especiales. Cambia a Gemelo 3D para ver el resultado.';
+      let currentDetail = inspectorText ? inspectorText.textContent : '';
+
+      function renderInspector(is3D) {
+        if (inspectorKicker) inspectorKicker.textContent = is3D ? 'DETALLE 3D:' : 'EN EL VÍDEO:';
+        if (inspectorText) inspectorText.textContent = is3D ? currentDetail : VIDEO_INSPECTOR_TEXT;
+      }
+
+      const roomZones = {
+        bano: document.getElementById('zone-bano'),
+        ventanas: document.getElementById('zone-ventanas'),
+        cuadro: document.getElementById('zone-cuadro')
+      };
+
+      function updateShowcaseReveal(percent, isScrubbing) {
+        const clamped = Math.max(0, Math.min(100, Number(percent)));
+        if (!showcase) return;
+
+        showcase.classList.toggle('is-scrubbing', Boolean(isScrubbing));
+        showcase.style.setProperty('--reveal-3d', clamped + '%');
+
+        if (compareSlider) {
+          compareSlider.value = String(clamped);
+        }
+
+        if (tabVideo && tab3D) {
+          const is3DPrimary = clamped >= 50;
+          tab3D.setAttribute('aria-selected', String(is3DPrimary));
+          tabVideo.setAttribute('aria-selected', String(!is3DPrimary));
+          renderInspector(is3DPrimary);
+        }
+
+        if (splitDivider) {
+          const showDivider = clamped > 2 && clamped < 98;
+          splitDivider.classList.toggle('is-visible', showDivider);
+        }
+      }
+
+      if (tabVideo && tab3D) {
+        tabVideo.addEventListener('click', function () {
+          updateShowcaseReveal(0, false);
+        });
+
+        tab3D.addEventListener('click', function () {
+          updateShowcaseReveal(100, false);
+        });
+      }
+
+      if (compareSlider) {
+        compareSlider.addEventListener('input', function (e) {
+          updateShowcaseReveal(e.target.value, true);
+        });
+
+        compareSlider.addEventListener('change', function (e) {
+          updateShowcaseReveal(e.target.value, false);
+        });
+      }
+
+      floatingTags.forEach(function (tag) {
+        tag.addEventListener('click', function () {
+          const zoneKey = tag.getAttribute('data-zone');
+          const detail = tag.getAttribute('data-detail');
+
+          // Si el visor estaba en modo vídeo, mostrar el modelo 3D
+          if (compareSlider && Number(compareSlider.value) < 65) {
+            updateShowcaseReveal(100, false);
+          }
+
+          floatingTags.forEach(function (t) {
+            t.classList.remove('is-active');
+          });
+          tag.classList.add('is-active');
+
+          Object.keys(roomZones).forEach(function (key) {
+            if (roomZones[key]) {
+              roomZones[key].classList.toggle('is-selected', key === zoneKey);
+            }
+          });
+
+          if (detail) {
+            currentDetail = detail;
+          }
+          renderInspector(true);
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 3. ATAJOS DE CONVERSIÓN (PRESELECCIÓN DE PERFIL B2C / B2B Y FOCO)
+      // -----------------------------------------------------------------------
+      const waitlistCard = document.getElementById('registro');
+      const emailInput = document.getElementById('email');
+      const perfilSelect = document.getElementById('perfil');
+      const b2bBanner = document.getElementById('b2bBanner');
+
+      function updateB2BBanner() {
+        if (!perfilSelect || !b2bBanner) return;
+        const bannerText = B2B_PROFILES[perfilSelect.value];
+        const bannerLabel = document.getElementById('b2bBannerText');
+        if (bannerText && bannerLabel) bannerLabel.textContent = bannerText;
+        b2bBanner.classList.toggle('is-visible', Boolean(bannerText));
+      }
+
+      if (perfilSelect) {
+        perfilSelect.addEventListener('change', updateB2BBanner);
+      }
+
+      function focusWaitlistForm(preselectedProfile) {
+        if (preselectedProfile && perfilSelect) {
+          perfilSelect.value = preselectedProfile;
+          perfilSelect.setAttribute('aria-invalid', 'false');
+          const perfilErr = document.getElementById('perfilError');
+          if (perfilErr) perfilErr.classList.remove('is-visible');
+          updateB2BBanner();
+        }
+
+        if (waitlistCard) {
+          waitlistCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          waitlistCard.classList.add('is-highlighted');
+          setTimeout(function () {
+            waitlistCard.classList.remove('is-highlighted');
+          }, 1600);
+        }
+
+        if (emailInput && !emailInput.value) {
+          setTimeout(function () {
+            emailInput.focus({ preventScroll: true });
+          }, 420);
+        }
+      }
+
+      document.querySelectorAll('[data-scroll-to-form]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          focusWaitlistForm(null);
+        });
+      });
+
+      document.querySelectorAll('[data-select-profile]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetProfile = btn.getAttribute('data-select-profile');
+          focusWaitlistForm(targetProfile);
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 4. VALIDACIÓN EN CLIENTE Y ENVÍO DE LISTA DE ESPERA
+      // -----------------------------------------------------------------------
+      const form = document.getElementById('waitlistForm');
+      const ciudadInput = document.getElementById('ciudad');
+      const privacidadInput = document.getElementById('privacidad');
+      const honeypotInput = document.getElementById('website_hp');
+      const submitBtn = document.getElementById('submitBtn');
+      const networkError = document.getElementById('networkError');
+
+      const formSuccess = document.getElementById('formSuccess');
+      const successHeading = document.getElementById('successHeading');
+      const successMessage = document.getElementById('successMessage');
+      const successSummary = document.getElementById('successSummary');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+      const shareSiteBtn = document.getElementById('shareSiteBtn');
+
+      function setFieldError(inputEl, errorId, hasError) {
+        const errorEl = document.getElementById(errorId);
+        if (inputEl) {
+          inputEl.setAttribute('aria-invalid', String(hasError));
+        }
+        if (errorEl) {
+          errorEl.classList.toggle('is-visible', hasError);
+        }
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value).trim());
+      }
+
+      // Limpiar errores conforme el usuario escribe
+      if (emailInput) {
+        emailInput.addEventListener('input', function () {
+          if (isValidEmail(emailInput.value)) {
+            setFieldError(emailInput, 'emailError', false);
+          }
+        });
+      }
+      if (perfilSelect) {
+        perfilSelect.addEventListener('change', function () {
+          if (perfilSelect.value) {
+            setFieldError(perfilSelect, 'perfilError', false);
+          }
+        });
+      }
+      if (ciudadInput) {
+        ciudadInput.addEventListener('input', function () {
+          if (ciudadInput.value.trim().length >= 2) {
+            setFieldError(ciudadInput, 'ciudadError', false);
+          }
+        });
+      }
+      if (privacidadInput) {
+        privacidadInput.addEventListener('change', function () {
+          if (privacidadInput.checked) {
+            setFieldError(privacidadInput, 'privacidadError', false);
+          }
+        });
+      }
+
+      function renderSuccessState(payload) {
+        if (!form || !formSuccess) return;
+
+        form.style.display = 'none';
+        if (b2bBanner) b2bBanner.classList.remove('is-visible');
+
+        if (payload.perfil === 'Inmobiliaria / Administrador de fincas') {
+          successHeading.textContent = 'Solicitud de piloto de 30 días recibida';
+          successMessage.textContent =
+            '¡Te hemos apuntado! En cuanto abramos plazas de piloto te escribiremos personalmente para preparar tus primeros inmuebles o tu comunidad.';
+        } else if (payload.perfil === 'Profesional de gremios / reformas') {
+          successHeading.textContent = 'Solicitud de acceso profesional recibida';
+          successMessage.textContent =
+            '¡Te hemos apuntado! En cuanto abramos tu plaza te escribiremos para enseñarte cómo enviar un enlace a tus clientes y recibir su vídeo de 2 minutos.';
+        } else {
+          successHeading.textContent = 'Ya estás en la lista de acceso anticipado';
+          successMessage.textContent =
+            '¡Te hemos apuntado! En cuanto abramos tu plaza te escribiremos para pedirte tu vídeo de 2 minutos.';
+        }
+
+        // Renderizado seguro con textContent para evitar inyección HTML
+        successSummary.textContent = '';
+        const lines = [
+          'Email:  ' + payload.email,
+          'Perfil: ' + payload.perfil,
+          'Ciudad: ' + payload.ciudad
+        ];
+        lines.forEach(function (lineText) {
+          const row = document.createElement('div');
+          row.textContent = lineText;
+          successSummary.appendChild(row);
+        });
+
+        formSuccess.classList.add('is-visible');
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (networkError) networkError.classList.remove('is-visible');
+
+          // Bloqueo silencioso si un bot rellena el honeypot
+          if (honeypotInput && honeypotInput.value.trim() !== '') {
+            return;
+          }
+
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          const perfilVal = perfilSelect ? perfilSelect.value : '';
+          const ciudadVal = ciudadInput ? ciudadInput.value.trim() : '';
+          const rgpdChecked = privacidadInput ? privacidadInput.checked : false;
+
+          const errEmail = !isValidEmail(emailVal);
+          const errPerfil = !perfilVal;
+          const errCiudad = ciudadVal.length < 2;
+          const errRgpd = !rgpdChecked;
+
+          setFieldError(emailInput, 'emailError', errEmail);
+          setFieldError(perfilSelect, 'perfilError', errPerfil);
+          setFieldError(ciudadInput, 'ciudadError', errCiudad);
+          setFieldError(privacidadInput, 'privacidadError', errRgpd);
+
+          if (errEmail || errPerfil || errCiudad || errRgpd) {
+            const firstInvalid = [
+              errEmail ? emailInput : null,
+              errPerfil ? perfilSelect : null,
+              errCiudad ? ciudadInput : null,
+              errRgpd ? privacidadInput : null
+            ].find(Boolean);
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          const payload = {
+            email: emailVal,
+            perfil: perfilVal,
+            ciudad: ciudadVal,
+            consentimiento_rgpd: true,
+            origen: 'kensocare.es · Landing lanzamiento',
+            fecha_iso: new Date().toISOString()
+          };
+
+          const originalBtnText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Reservando tu acceso…';
+
+          try {
+            if (FORM_ENDPOINT) {
+              const response = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+              });
+
+              if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+              }
+            } else {
+              // Modo vista previa (FORM_ENDPOINT = null): confirmación en pantalla, sin envío real
+              await new Promise(function (resolve) { setTimeout(resolve, 480); });
+              console.info('[KensoCare] Vista previa: FORM_ENDPOINT es null, los datos no se han enviado.', payload);
+              try {
+                localStorage.setItem('kensocare_registro_preview', JSON.stringify(payload));
+              } catch (_) {
+                // Ignorar si el navegador bloquea localStorage en modo privado
+              }
+            }
+
+            renderSuccessState(payload);
+          } catch (err) {
+            if (networkError) networkError.classList.add('is-visible');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        });
+      }
+
+      if (resetFormBtn && form && formSuccess) {
+        resetFormBtn.addEventListener('click', function () {
+          form.reset();
+          formSuccess.classList.remove('is-visible');
+          form.style.display = 'flex';
+          updateB2BBanner();
+          if (emailInput) emailInput.focus();
+        });
+      }
+
+      if (shareSiteBtn) {
+        shareSiteBtn.addEventListener('click', async function () {
+          const shareUrl = 'https://kensocare.es/';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareUrl);
+              const prev = shareSiteBtn.textContent;
+              shareSiteBtn.textContent = '¡Enlace copiado!';
+              setTimeout(function () {
+                shareSiteBtn.textContent = prev;
+              }, 2200);
+            }
+          } catch (_) {
+            window.prompt('Copia este enlace para compartir KensoCare:', shareUrl);
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. MODALES ACCESIBLES (AVISO LEGAL Y POLÍTICA DE PRIVACIDAD)
+      // -----------------------------------------------------------------------
+      let lastFocusedElement = null;
+
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        lastFocusedElement = document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const closeBtn = modal.querySelector('[data-close-modal]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.is-open').forEach(function (modal) {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          openModal(trigger.getAttribute('data-open-modal'));
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) {
+            closeAllModals();
+          }
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllModals();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
